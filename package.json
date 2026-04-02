@@ -1,0 +1,9 @@
+{
+  "name": "@bayendor/message-footer",
+  "version": "1.0.0",
+  "description": "Standardized message footer generator for OpenClaw agents.",
+  "main": "scripts/format.js",
+  "author": "David Bayendor",
+  "license": "MIT",
+  "dependencies": {}
+}

@@ -2,5 +2,6 @@
   "model": true,
   "tokens": true,
   "time": false,
-  "session": false
+  "session": false,
+  "timezone": "UTC"
 }

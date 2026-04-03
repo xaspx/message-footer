@@ -1,42 +1,19 @@
+---
+name: message-footer
+description: Generate consistent message footers for OpenClaw responses. Use when you need to show the active model, token usage, time, or session metadata in a compact footer, or when adjusting footer fields and formatting behavior.
+---
+
 # Message Footer Skill
 
-Generates standardized message footers for OpenClaw agents.
+Generate a compact footer for agent messages.
 
-## Description
+## Workflow
+1. Read `.footer-config.json` from the skill directory.
+2. Respect the current keys: `model`, `tokens`, `time`, `session`, `timezone`.
+3. Use `scripts/format.js` to build the footer string.
+4. Keep the footer short. Avoid duplicate or manual footer blocks.
 
-This skill provides a consistent way to append metadata (model, tokens, time, session ID) to agent responses. It includes a configuration script to toggle fields and a formatting script to generate the string.
-
-## Tools
-
-### set_footer_config
-
-Configure which fields appear in the message footer.
-
-**Parameters:**
-- `model`: boolean (default: true)
-- `tokens`: boolean (default: true)
-- `timestamp`: boolean (default: true)
-- `session_id`: boolean (default: true)
-- `timezone`: string (default: "Asia/Jakarta")
-
-### get_footer
-
-Generates the footer string based on the current configuration and provided metadata.
-
-**Parameters:**
-- `model_name`: string
-- `tokens_in`: number
-- `tokens_out`: number
-- `session_id`: string
-
-## Usage
-
-1. Run `set_footer_config` to initialize/update `.footer-config.json`.
-2. Use `get_footer` in your response logic to get the formatted string.
-
-## Metadata
-
-- **Name:** message-footer
-- **Version:** 1.0.0
-- **Author:** David Bayendor
-- **Category:** utility
+## Notes
+- `tokens` should include estimated cost when the model is known.
+- `time` uses the configured timezone.
+- `session` should stay off unless session visibility is explicitly needed.

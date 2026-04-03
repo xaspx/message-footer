@@ -5,11 +5,11 @@ const path = require('path');
 const CONFIG_FILE = path.join(__dirname, '..', '.footer-config.json');
 
 const defaultConfig = {
-  showModel: true,
-  showTokens: true,
-  showTimestamp: true,
-  showSessionId: true,
-  timezone: 'Asia/Jakarta'
+  model: true,
+  tokens: true,
+  time: true,
+  session: true,
+  timezone: 'UTC'
 };
 
 function setConfig(newConfig = {}) {
@@ -32,7 +32,7 @@ if (require.main === module) {
   const newConfig = {};
   args.forEach(arg => {
     const [key, value] = arg.split('=');
-    if (key === 'showModel' || key === 'showTokens' || key === 'showTimestamp' || key === 'showSessionId') {
+    if (key === 'model' || key === 'tokens' || key === 'time' || key === 'session') {
       newConfig[key] = value === 'true';
     } else if (key === 'timezone') {
       newConfig[key] = value;

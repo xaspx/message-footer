@@ -22,4 +22,4 @@ args.forEach(arg => {
 });
 
 fs.writeFileSync(configPath, JSON.stringify(config, null, 2));
-console.log("Config updated.");
+console.log('Config updated.');

@@ -2,6 +2,10 @@
   "model": true,
   "tokens": true,
   "time": false,
-  "session": false,
-  "timezone": "UTC"
+  "session": true,
+  "timezone": "Asia/Jakarta",
+  "channels": [
+    "whatsapp",
+    "telegram"
+  ]
 }

@@ -9,7 +9,7 @@ Generate a compact footer for agent messages.
 
 ## Workflow
 1. Read `.footer-config.json` from the skill directory.
-2. Respect the current keys: `model`, `tokens`, `time`, `session`, `timezone`.
+2. Respect the current keys: `model`, `tokens`, `time`, `session`, `timezone`, `channels`.
 3. Use `scripts/format.js` to build the footer string.
 4. Keep the footer short. Avoid duplicate or manual footer blocks.
 
@@ -17,3 +17,6 @@ Generate a compact footer for agent messages.
 - `tokens` should include estimated cost when the model is known.
 - `time` uses the configured timezone.
 - `session` should stay off unless session visibility is explicitly needed.
+- `channels` controls which channel(s) show the footer. Use `*` for all channels.
+- Example: `channels: ["whatsapp"]` will only show footer on WhatsApp.
+- To enable footer on multiple channels: `channels: ["whatsapp", "telegram"]`.

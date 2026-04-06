@@ -1,9 +1,34 @@
 {
   "name": "@bayendor/message-footer",
-  "version": "1.1.0",
-  "description": "Standardized message footer generator for OpenClaw agents.",
+  "version": "1.2.0",
+  "description": "Persistent, configurable message footer generator for OpenClaw agents. Produces compact footers showing model, tokens, cost, time, and session metadata.",
   "main": "scripts/format.js",
+  "scripts": {
+    "test": "node scripts/format.js model_name=glm-5.1 tokens_in=500 tokens_out=200",
+    "config": "node scripts/config_view.js",
+    "toggle-on": "node scripts/enable_fields.js",
+    "toggle-off": "node scripts/disable_fields.js",
+    "channels": "node scripts/set_channels.js"
+  },
+  "keywords": [
+    "openclaw",
+    "agent",
+    "footer",
+    "message",
+    "token",
+    "cost",
+    "openai",
+    "claude",
+    "gemini"
+  ],
   "author": "David Bayendor",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xaspx/message-footer"
+  },
+  "bugs": {
+    "url": "https://github.com/xaspx/message-footer/issues"
+  },
   "dependencies": {}
 }

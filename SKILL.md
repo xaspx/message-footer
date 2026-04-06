@@ -1,22 +1,77 @@
 ---
 name: message-footer
-description: Generate consistent message footers for OpenClaw responses. Use when you need to show the active model, token usage, time, or session metadata in a compact footer, or when adjusting footer fields and formatting behavior.
+description: Persistent message footer for OpenClaw agents. Appends compact footers showing model, tokens, cost, time, and session. Configure via /message-footer commands. Zero-config on install.
 ---
 
-# Message Footer Skill
+# message-footer
 
-Generate a compact footer for agent messages.
+Appends a consistent, compact footer to every agent response. Designed for open-source release — install and it just works.
 
-## Workflow
-1. Read `.footer-config.json` from the skill directory.
-2. Respect the current keys: `model`, `tokens`, `time`, `session`, `timezone`, `channels`.
-3. Use `scripts/format.js` to build the footer string.
-4. Keep the footer short. Avoid duplicate or manual footer blocks.
+## Status: Production Ready ✅
 
-## Notes
-- `tokens` should include estimated cost when the model is known.
-- `time` uses the configured timezone.
-- `session` should stay off unless session visibility is explicitly needed.
-- `channels` controls which channel(s) show the footer. Use `*` for all channels.
-- Example: `channels: ["whatsapp"]` will only show footer on WhatsApp.
-- To enable footer on multiple channels: `channels: ["whatsapp", "telegram"]`.
+## Quick Start
+
+1. Add `message-footer` to your agent's skills list
+2. Every response automatically includes a footer
+3. Configure via `/message-footer config`
+
+## Commands
+
+All commands start with `/message-footer`.
+
+| Command | Description |
+|---------|-------------|
+| `/message-footer config` | Show current config with live preview |
+| `/message-footer toggle [field]` | Toggle field on/off (model/tokens/time/session) |
+| `/message-footer toggle-on [f1] [f2]` | Enable specific fields |
+| `/message-footer toggle-off [f1] [f2]` | Disable specific fields |
+| `/message-footer channel [c1] [c2]` | Set active channels |
+| `/message-footer on` | Enable footer globally |
+| `/message-footer off` | Disable footer globally |
+
+## Config
+
+`.footer-config.json`:
+
+```json
+{
+  "model": true,
+  "tokens": true,
+  "time": false,
+  "session": true,
+  "timezone": "Asia/Jakarta",
+  "channels": ["*"]
+}
+```
+
+## Agent Instruction
+
+Add to SOUL.md or system prompt:
+
+```markdown
+## Message Footer (MANDATORY)
+- EVERY reply MUST append a footer using the message-footer skill.
+- Footer format: `[MODEL | TOKENS_IN/TOKENS_OUT (~Cost)]`
+- Example: `[glm-5.1 | 500/200 (~$0.0024)]`
+- This is non-negotiable. Every reply. No exceptions.
+```
+
+## Footer Format
+
+Default: `` `[glm-5.1 | 500/200 (~$0.0024)]` ``
+
+All fields: `` `[glm-5.1 | 500/200 (~$0.0024) | 09:34 WIB | Session: whatsapp:direct:+62...]` ``
+
+## Scripts
+
+| Script | Purpose |
+|--------|---------|
+| `format.js` | Generate footer string |
+| `config_view.js` | Display config + preview |
+| `toggle_flip.js` | Toggle single field |
+| `enable_fields.js` | Enable fields |
+| `disable_fields.js` | Disable fields |
+| `set_channels.js` | Set channels |
+| `command.js` | Unified command handler |
+
+See README.md for full documentation.
